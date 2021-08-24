@@ -58,24 +58,26 @@ qiime tools import
 
 ```
 qiime demux summarize
-	--type 'SampleData[PairedEndSequencesWithQuality]' 
+	--p-n 10000 
 	--i-data CBW_reads.qza
 	--o-visualization qual_viz.qzv
 ```
 
 
 
-- Paired end reads need to be joined
+(Paired end reads need to be joined)
 
 
 ## Clustering 16S sequences
 
+Denoising with DADA2
 
 ```
 qiime dada2 denoise-paired 
   --i-demultiplexed-seqs CBW_reads.qza
-  --p-trim-left 
-  --p-trunc-len 120 \
+  --p-trunc-len-f 240
+  --p-trunc-len-r 240 
+  --p-n-threads 4
   --o-representative-sequences representative_sequences.qza
   --o-table unfiltered_table.qza
   --o-denoising-stats denoise_stats.qza
@@ -83,18 +85,42 @@ qiime dada2 denoise-paired
 ```
 
 
-
 ## From the feature table
 ### Diversity analyses
 
+```
+qiime
+```
+
 ### Differential abundance
+```
+qiime
+```
 
 ### Barplots/ Heatmaps
+```
+qiime
+```
 
 ## From the representative sequences
 ### Taxonomy classification
+```
+qiime feature-classifier classify-sklearn
+  --i-classifier gg-13-8-99-nb-classifier.qza
+  --i-reads representative_sequences.qza
+  --o-classification taxonomy.qza
+```
+
+```
+qiime taxa barplot
+  --i-table table.qza
+  --i-taxonomy taxonomy.qza
+  --m-metadata-file METADATA.txt
+  --o-classification taxonomy
+```
 
 ### Alignment and phylogeny
-
-
+```
+qiime
+```
 
