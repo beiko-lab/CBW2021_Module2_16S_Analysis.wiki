@@ -16,7 +16,7 @@ After this lab you will be able to:
 QIIME2 is recommended to be run in an independent conda environment to ensure consistency between different versions of the packages it uses. [Here](https://docs.qiime2.org/2021.4/install/) are the instructions for installation. For this instance, a qiime2 environment was already installed, it just needs to be activated.
 
 ```
-conda activate qiime2-2021.4
+source activate qiime2-2021.4
 ```
 
 You can visualize all available plugins by typing ```qiime```. Your command line should look like this.
