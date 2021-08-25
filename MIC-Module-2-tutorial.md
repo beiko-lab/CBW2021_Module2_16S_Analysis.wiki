@@ -61,6 +61,8 @@ qiime tools import
 	--input-path import_to_qiime 
 	--output-path CBW_Willis_reads
 ```
+**Output**
+* CBW_Willis_reads.qza: [download](http://quoc.ca/static/CBW_Willis_reads.qza)
 
 ### Quality control
 
@@ -74,14 +76,14 @@ qiime demux summarize
 ```
 
 **Output**
-> stats-dada2.qzv: [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/qual_viz.qzv)
+* qual_viz.qzv: [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/qual_viz.qzv)
 
 This function randomly samples 10 000 of your reads without replacement, and presents the Q scores in a boxplot. Each bar represents the distribution of quality scores from the subsampled reads for one base position. A drop in quality is expected towards the 3' end of reads due to phasing ([Schirmer et al. 2016](https://doi.org/10.1186/s12859-016-0976-y)). Since we have paired-end reads, we need to be cautious about trimming too much since we need to have enough overlapping regions between forward and reverse reads for the joining step. Reads that are shorther than the selected trim length will be discarded, and reads that fail to join are also discarded.
 
 
 ## Clustering 16S sequences
 
-Denoising with DADA2
+From the quality score boxplot, we decided to trim our sequences at 240 for both forward and reverse reads. While the original authors clustered their sequences into OTUs, we will make ASVs using DADA2. DADA2 clusters sequences based on quality score, and discards reads that have a high probability to be an error.
 
 ```
 qiime dada2 denoise-paired 
@@ -94,30 +96,43 @@ qiime dada2 denoise-paired
   --o-denoising-stats denoise_stats.qza
   --verbose #verbose can be added to any command line to print the details of what the computer is doing
 ```
+**Output**
+* unfiltered_table.qza: [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/unfiltered_table.qza)
+* representative_sequences.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/representative_sequences.qza)
+* denoise_stats.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/denoise_stats.qza)
 
+The outputs of this step are the foundation for the rest of this analysis.
 
-## From the feature table
-### Diversity analyses
+## From the [feature table](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/unfiltered_table.qza)
+
+The feature table is a BIOM table of samples x ASVs. We can inspect the summary statistics:
 
 ```
-qiime
+qiime feature-table summarize --i-table unfiltered_table.qza --o-visualization table_summary
 ```
+**Output**
+* table_summary.qza: [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/table_summary.qza)
+
 
 ### Differential abundance
+
 ```
 qiime
 ```
 
-### Barplots/ Heatmaps
-```
-qiime
-```
 
 ## From the representative sequences
 ### Taxonomy classification
+Naive Bayes Classifiers provide highly accurate taxonomic classification along with low run times for microbiome studies. It is recommended to have your classifier trained on your own data, but there are pre-trained classifiers available on QIIME2's [resources page](https://docs.qiime2.org/2021.4/data-resources/), such as the [greengenes](https://greengenes.secondgenome.com) and [SILVA](https://www.arb-silva.de) classifiers. Greengenes is a smaller database for Archaea and Bacteria, and was last updated in 2013. SILVA is a is regurlarly updated and includes eukaryotes. If you have limited memory, it's better to use greengenes, but for this tutorial we will use SILVA.
+
+```
+wget https://data.qiime2.org/2021.4/common/silva-138-99-nb-classifier.qza
+```
+
+
 ```
 qiime feature-classifier classify-sklearn
-  --i-classifier gg-13-8-99-nb-classifier.qza
+  --i-classifier silva-138-99-nb-classifier.qza
   --i-reads representative_sequences.qza
   --o-classification taxonomy.qza
 ```
@@ -127,11 +142,87 @@ qiime taxa barplot
   --i-table table.qza
   --i-taxonomy taxonomy.qza
   --m-metadata-file METADATA.txt
-  --o-classification taxonomy
+  --o-visualization taxa-bar-plots
+```
+
+### Diversity analyses (Barplots and heatmaps)
+
+Generate alpha/beta diversity measures at 2000 sequences/sample
+
+```
+qiime diversity core-metrics-phylogenetic
+  --i-phylogeny rooted_tree.qza
+  --i-table unfiltered_table.qza
+  --p-sampling-depth 2000
+  --output-dir diversity_2000
+  --m-metadata-file METADATA.txt
+```
+**Visualization outputs**
+* bray_curtis_emperor.qzv : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/diversity_2000/bray_curtis_emperor.qzv)
+* jaccard_emperor.qzv : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/diversity_2000/jaccard_emperor.qzv)
+* unweighted_unifrac_emperor.qzv : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/diversity_2000/unweighted_unifrac_emperor.qzv)
+* weighted_unifrac_emperor.qzv : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/diversity_2000/weighted_unifrac_emperor.qzv)
+
+**Artifact outputs**
+* bray_curtis_distance_matrix.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/blob/main/qiime_artifacts/diversity_2000/bray_curtis_distance_matrix.qza)
+* bray_curtis_pcoa_results.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/tree/main/qiime_artifacts/diversity_2000)
+* evenness_vector.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/diversity_2000/evenness_vector.qza)
+* faith_pd_vector.qza : 
+* jaccard_distance_matrix.qza
+* jaccard_pcoa_results.qza
+* observed_features_vector.qza
+* rarefied_table.qza
+* shannon_vector.qza
+* unweighted_unifrac_distance_matrix.qza
+* unweighted_unifrac_pcoa_results.qza
+* weighted_unifrac_distance_matrix.qza
+* weighted_unifrac_pcoa_results.qza
+
+
+```
+qiime diversity alpha-group-significance
+  --i-alpha-diversity diversity_2000/faith_pd_vector.qza
+  --m-metadata-file METADATA.txt
+  --o-visualization diversity_2000/alpha_PD_significance
+```
+
+```
+qiime diversity alpha-group-significance
+  --i-alpha-diversity diversity_2000/shannon_vector.qza
+  --m-metadata-file METADATA.txt
+  --o-visualization diversity_2000/alpha_shannon_significance
+```
+
+```
+qiime diversity alpha-rarefaction
+  --i-table unfiltered_table.qza
+  --i-phylogeny rooted_tree.qza
+  --p-max-depth 2000
+  --m-metadata-file METADATA.txt
+  --o-visualization diversity_2000/alpha_rarefaction.qzv
 ```
 
 ### Alignment and phylogeny
 ```
-qiime
+qiime alignment mafft
+  --i-sequences representative_sequences.qza
+  --o-alignment aligned_representative_sequences
 ```
 
+```
+qiime alignment mask
+  --i-alignment aligned_representative_sequences.qza
+  --o-masked-alignment masked_aligned_representative_sequences
+```
+
+```
+qiime phylogeny fasttree
+  --i-alignment masked_aligned_representative_sequences.qza
+  --o-tree unrooted_tree
+```
+
+```
+qiime phylogeny midpoint-root
+  --i-tree unrooted_tree.qza
+  --o-rooted-tree rooted_tree
+```
