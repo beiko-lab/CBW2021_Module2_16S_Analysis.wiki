@@ -140,6 +140,8 @@ qiime feature-classifier classify-sklearn
 **Output**
 * taxonomy.qza: [download](
 
+
+
 ```
 qiime taxa barplot
   --i-table table.qza
