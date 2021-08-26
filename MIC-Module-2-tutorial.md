@@ -123,12 +123,13 @@ qiime
 
 ## From the representative sequences
 ### Taxonomy classification
-Naive Bayes Classifiers provide highly accurate taxonomic classification along with low run times for microbiome studies. It is recommended to have your classifier trained on your own data, but there are pre-trained classifiers available on QIIME2's [resources page](https://docs.qiime2.org/2021.4/data-resources/), such as the [greengenes](https://greengenes.secondgenome.com) and [SILVA](https://www.arb-silva.de) classifiers. Greengenes is a smaller database for Archaea and Bacteria, and was last updated in 2013. SILVA is a is regurlarly updated and includes eukaryotes. If you have limited memory, it's better to use greengenes, but for this tutorial we will use SILVA.
+Naive Bayes Classifiers provide highly accurate taxonomic classification along with low run times for microbiome studies. It is recommended to have your classifier trained on your own data, but there are pre-trained classifiers available on QIIME2's [resources page](https://docs.qiime2.org/2021.4/data-resources/), such as the [greengenes](https://greengenes.secondgenome.com) and [SILVA](https://www.arb-silva.de) classifiers. Greengenes is a smaller database for Archaea and Bacteria, and was last updated in 2013. SILVA is a is regurlarly updated and includes eukaryotes. If you have limited memory, it's better to use greengenes, but for this tutorial we will use a classifier trained on SILVA.
 
+First, we need to download the classifier from QIIME2's database.
 ```
 wget https://data.qiime2.org/2021.4/common/silva-138-99-nb-classifier.qza
 ```
-
+Then, we can classify our data.
 
 ```
 qiime feature-classifier classify-sklearn
@@ -136,6 +137,8 @@ qiime feature-classifier classify-sklearn
   --i-reads representative_sequences.qza
   --o-classification taxonomy.qza
 ```
+**Output**
+* taxonomy.qza: [download](
 
 ```
 qiime taxa barplot
