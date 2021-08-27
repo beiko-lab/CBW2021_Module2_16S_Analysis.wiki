@@ -66,7 +66,19 @@ qiime tools import
 
 ### Quality control
 
-Let's start here. The sequences undergo quality control, where we decide on a quality trimming threshold based on the quality profiles of the samples. The goal is to retain the most bases so the read is long enough to be informative, while removing bases that have low quality scores since they can increase the risk of false-positives. QIIME2 has a visualizer that helps you decide on a threshold. 
+Let's start here. The sequences first undergo quality control, where we decide on a quality trimming threshold based on the quality profiles of the reads. During sequencing, each base called is given a base calling accuracy metric measured with Phred quality scores. The goal is to retain the most bases so the read is long enough to be informative, while removing bases that have low quality scores since they can increase the risk of false-positives. QIIME2 has a visualizer that helps you decide on a threshold. 
+
+This table adapted from [Wikipedia](https://en.wikipedia.org/wiki/Phred_quality_score) can help us interpret quality scores. Generally, a score >20 is acceptable, and >30 is really good.
+
+| Phred Quality Score | Error  | Accuracy (1 - Error)  |
+| :-----: | :-: | :-: |
+| 10 | 1/10 = 10% | 90% |
+| 20 | 1/100 = 1% | 99% |
+| 30 | 1/1000 = 0.1% | 99.9% |
+| 40 | 1/10000 = 0.01% | 99.99% |
+| 50 | 1/100000 = 0.001% | 99.999% |
+| 60 | 1/1000000 = 0.0001% | 99.9999% |
+
 
 ```
 qiime demux summarize
@@ -105,7 +117,7 @@ The outputs of this step are the foundation for the rest of this analysis.
 
 ## From the [feature table](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/unfiltered_table.qza)
 
-The feature table is a BIOM table of samples x ASVs. We can inspect the summary statistics:
+The feature table is a BIOM table of samples x ASVs. ASVs can be referred as the features, and each one has a strictly positive frequency per sample. Remember, this data is compositional, meaning they have an irrelevant constant sum imposed by the sequencer, independent from the initial microbial load. We can inspect the summary statistics:
 
 ```
 qiime feature-table summarize --i-table unfiltered_table.qza --o-visualization table_summary
@@ -152,7 +164,9 @@ qiime taxa barplot
 
 ### Diversity analyses (Barplots and heatmaps)
 
-Generate alpha/beta diversity measures at 2000 sequences/sample
+Before calculating diversity metrics, we need to correct for unequal sampling effort by rarefying our data. Rarefaction randomly subsamples all samples at the same read depth without replacement, resulting in all samples having the same read depth. We need to be careful at this step, because samples with a read depth smaller than the chosen subsampling depth will be discarded. To choose a the value, we will refer to our [summarized table](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_solutions/table_summary.qzv) under the _Interactive Sample Detail_ tab. The goal is to keep the most reads, and the most samples.
+
+QIIME2 has a diversity plugin which generates alpha and beta diversity metrics on the data rarefied at a given depth.
 
 ```
 qiime diversity core-metrics-phylogenetic
@@ -172,16 +186,18 @@ qiime diversity core-metrics-phylogenetic
 * bray_curtis_distance_matrix.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/blob/main/qiime_artifacts/diversity_2000/bray_curtis_distance_matrix.qza)
 * bray_curtis_pcoa_results.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/tree/main/qiime_artifacts/diversity_2000)
 * evenness_vector.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/diversity_2000/evenness_vector.qza)
-* faith_pd_vector.qza : 
-* jaccard_distance_matrix.qza
-* jaccard_pcoa_results.qza
-* observed_features_vector.qza
-* rarefied_table.qza
-* shannon_vector.qza
-* unweighted_unifrac_distance_matrix.qza
-* unweighted_unifrac_pcoa_results.qza
-* weighted_unifrac_distance_matrix.qza
-* weighted_unifrac_pcoa_results.qza
+* faith_pd_vector.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/diversity_2000/faith_pd_vector.qza)
+* jaccard_distance_matrix.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/diversity_2000/jaccard_distance_matrix.qza)
+* jaccard_pcoa_results.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/diversity_2000/jaccard_pcoa_results.qza)
+* observed_features_vector.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/diversity_2000/observed_features_vector.qza)
+* rarefied_table.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/diversity_2000/rarefied_table.qza)
+* shannon_vector.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/diversity_2000/shannon_vector.qza)
+* unweighted_unifrac_distance_matrix.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/diversity_2000/unweighted_unifrac_distance_matrix.qza)
+* unweighted_unifrac_pcoa_results.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/diversity_2000/unweighted_unifrac_pcoa_results.qza)
+* weighted_unifrac_distance_matrix.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/diversity_2000/weighted_unifrac_distance_matrix.qza)
+* weighted_unifrac_pcoa_results.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/diversity_2000/weighted_unifrac_pcoa_results.qza)
+
+
 
 
 ```
