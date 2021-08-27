@@ -37,7 +37,7 @@ The structure of your folders should look like this
         `-- run*_            # Fastqs
     `-- METADATA.txt         # The metadata file
 |-- qiime_artifacts/         # Folder containing the results
-    `-- CBW_reads.qza        # Reads artifact imported in QIIME2
+    `-- CBW_Willis_reads.qza # Reads artifact imported in QIIME2
     `-- DADA2_results/       # Results from denoising the sequencing data
         `-- table.qza
         `-- stats.qza
@@ -56,10 +56,10 @@ If you want to fetch the dataset from EBI yourself, you can run ``` bash downloa
 Once the manifest file is ready, you can just use the qiime import function:
 
 ```
-qiime tools import 
-	--type 'SampleData[PairedEndSequencesWithQuality]' 
-	--input-path import_to_qiime 
-	--output-path CBW_Willis_reads
+qiime tools import \
+  --type 'SampleData[PairedEndSequencesWithQuality]' \
+  --input-path import_to_qiime \
+  --output-path CBW_Willis_reads
 ```
 **Output**
 * CBW_Willis_reads.qza: [download](http://quoc.ca/static/CBW_Willis_reads.qza)
@@ -79,16 +79,28 @@ This table adapted from [Wikipedia](https://en.wikipedia.org/wiki/Phred_quality_
 | 50 | 1/100000 = 0.001% | 99.999% |
 | 60 | 1/1000000 = 0.0001% | 99.9999% |
 
-
+To run this, make sure you are in the ```qiime_artifacts/``` directory, that's where the reads are.
 ```
-qiime demux summarize
-	--p-n 10000 
-	--i-data CBW_reads.qza
-	--o-visualization qual_viz.qzv
+qiime demux summarize \
+  --p-n 10000 \
+  --i-data CBW_Willis_reads.qza \
+  --o-visualization qual_viz.qzv
 ```
 
 **Output**
 * qual_viz.qzv: [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/qual_viz.qzv)
+
+From the terminal, you can open the QIIME2 viewer by using the view function:
+
+```
+qiime tools view \
+  qual_viz.qzv
+```
+
+**Question** : How many samples are there?
+
+**Question** : Inspect the quality plots, what do you think would be a good trim length for the forward and reverse reads?
+
 
 This function randomly samples 10 000 of your reads without replacement, and presents the Q scores in a boxplot. Each bar represents the distribution of quality scores from the subsampled reads for one base position. A drop in quality is expected towards the 3' end of reads due to phasing ([Schirmer et al. 2016](https://doi.org/10.1186/s12859-016-0976-y)). Since we have paired-end reads, we need to be cautious about trimming too much since we need to have enough overlapping regions between forward and reverse reads for the joining step. Reads that are shorther than the selected trim length will be discarded, and reads that fail to join are also discarded.
 
@@ -98,14 +110,14 @@ This function randomly samples 10 000 of your reads without replacement, and pre
 From the quality score boxplot, we decided to trim our sequences at 240 for both forward and reverse reads. While the original authors clustered their sequences into OTUs, we will make ASVs using DADA2. DADA2 clusters sequences based on quality score, and discards reads that have a high probability to be an error.
 
 ```
-qiime dada2 denoise-paired 
-  --i-demultiplexed-seqs CBW_reads.qza
-  --p-trunc-len-f 240
-  --p-trunc-len-r 240 
-  --p-n-threads 4
-  --o-representative-sequences representative_sequences.qza
-  --o-table unfiltered_table.qza
-  --o-denoising-stats denoise_stats.qza
+qiime dada2 denoise-paired \
+  --i-demultiplexed-seqs CBW_Willis_reads.qza \
+  --p-trunc-len-f 240 \
+  --p-trunc-len-r 240 \
+  --p-n-threads 4 \
+  --o-representative-sequences representative_sequences.qza \
+  --o-table unfiltered_table.qza \
+  --o-denoising-stats denoise_stats.qza \
   --verbose #verbose can be added to any command line to print the details of what the computer is doing
 ```
 **Output**
@@ -113,7 +125,7 @@ qiime dada2 denoise-paired
 * representative_sequences.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/representative_sequences.qza)
 * denoise_stats.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/denoise_stats.qza)
 
-The outputs of this step are the foundation for the rest of this analysis.
+Denoising can take ~30mins, so we will use the outputs above that we cooked in advance! The outputs are the foundation for the rest of this analysis. 
 
 ## From the [feature table](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/unfiltered_table.qza)
 
@@ -123,12 +135,21 @@ The feature table is a BIOM table of samples x ASVs. ASVs can be referred as the
 qiime feature-table summarize --i-table unfiltered_table.qza --o-visualization table_summary
 ```
 **Output**
-* table_summary.qza: [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/table_summary.qza)
+* table_summary.qzv: [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/table_summary.qzv)
+
+```
+qiime tools view \
+  qual_viz.qzv
+```
+
+**Question** : Did we lose any samples during denoising? In which scenario would you lose a sample during denoising?
+
+**Question** : What observation can you make on the ratio of abundant vs rare ASVs?
 
 
 ## From the representative sequences
 ### Taxonomy classification
-Naive Bayes Classifiers provide highly accurate taxonomic classification along with low run times for microbiome studies. It is recommended to have your classifier trained on your own data, but there are pre-trained classifiers available on QIIME2's [resources page](https://docs.qiime2.org/2021.4/data-resources/), such as the [greengenes](https://greengenes.secondgenome.com) and [SILVA](https://www.arb-silva.de) classifiers. Greengenes is a smaller database for Archaea and Bacteria, and was last updated in 2013. SILVA is a is regurlarly updated and includes eukaryotes. If you have limited memory, it's better to use greengenes, but for this tutorial we will use a classifier trained on SILVA.
+It's hard to make ASVs interesting, so let's add their taxonomic identification. Naive Bayes Classifiers provide highly accurate taxonomic classification along with low run times for microbiome studies. It is recommended to use a classifier trained on your own data, but there are pre-trained classifiers available on QIIME2's [resources page](https://docs.qiime2.org/2021.4/data-resources/), such as the [greengenes](https://greengenes.secondgenome.com) and [SILVA](https://www.arb-silva.de) classifiers. Greengenes is a smaller database for Archaea and Bacteria, and was last updated in 2013. SILVA is a is regurlarly updated and includes eukaryotes. If you have limited memory, it's better to use greengenes, but for this tutorial we will use a classifier trained on SILVA.
 
 First, we need to download the classifier from QIIME2's database.
 ```
@@ -137,9 +158,9 @@ wget https://data.qiime2.org/2021.4/common/silva-138-99-nb-classifier.qza
 Then, we can classify our data.
 
 ```
-qiime feature-classifier classify-sklearn
-  --i-classifier silva-138-99-nb-classifier.qza
-  --i-reads representative_sequences.qza
+qiime feature-classifier classify-sklearn \
+  --i-classifier silva-138-99-nb-classifier.qza \
+  --i-reads representative_sequences.qza \
   --o-classification taxonomy.qza
 ```
 **Output**
@@ -148,10 +169,10 @@ qiime feature-classifier classify-sklearn
 
 
 ```
-qiime taxa barplot
-  --i-table table.qza
-  --i-taxonomy taxonomy.qza
-  --m-metadata-file METADATA.txt
+qiime taxa barplot \
+  --i-table table.qza \
+  --i-taxonomy taxonomy.qza \
+  --m-metadata-file METADATA.txt \
   --o-visualization taxa-bar-plots
 ```
 
@@ -162,11 +183,11 @@ Before calculating diversity metrics, we need to correct for unequal sampling ef
 QIIME2 has a diversity plugin which generates alpha and beta diversity metrics on the data rarefied at a given depth.
 
 ```
-qiime diversity core-metrics-phylogenetic
-  --i-phylogeny rooted_tree.qza
-  --i-table unfiltered_table.qza
-  --p-sampling-depth 2000
-  --output-dir diversity_2000
+qiime diversity core-metrics-phylogenetic \
+  --i-phylogeny rooted_tree.qza \
+  --i-table unfiltered_table.qza \
+  --p-sampling-depth 2000 \
+  --output-dir diversity_2000 \
   --m-metadata-file METADATA.txt
 ```
 **Visualization outputs**
@@ -200,18 +221,18 @@ This is A LOT of information. We can start by looking at the beta-diversity plot
 We can now investigate alpha diversity! Alpha diversity gives us information on the observed richness (Shannon), evenness (Pielou) or phylogenetic diversity (faith pd). We can compare the alpha diversity between groups by using the alpha-group-significance plugin:
 
 ```
-qiime diversity alpha-group-significance
-  --i-alpha-diversity diversity_2000/faith_pd_vector.qza
-  --m-metadata-file METADATA.txt
+qiime diversity alpha-group-significance \
+  --i-alpha-diversity diversity_2000/faith_pd_vector.qza \
+  --m-metadata-file METADATA.txt \
   --o-visualization diversity_2000/alpha_PD_significance
 ```
 **Visualization outputs**
 * alpha_PD_significance.qzv : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/diversity_2000/alpha_PD_significance.qzv)
 
 ```
-qiime diversity alpha-group-significance
-  --i-alpha-diversity diversity_2000/shannon_vector.qza
-  --m-metadata-file METADATA.txt
+qiime diversity alpha-group-significance \
+  --i-alpha-diversity diversity_2000/shannon_vector.qza \
+  --m-metadata-file METADATA.txt \
   --o-visualization diversity_2000/alpha_shannon_significance
 ```
 **Visualization outputs**
@@ -223,11 +244,11 @@ qiime diversity alpha-group-significance
 
 
 ```
-qiime diversity alpha-rarefaction
-  --i-table unfiltered_table.qza
-  --i-phylogeny rooted_tree.qza
-  --p-max-depth 2000
-  --m-metadata-file METADATA.txt
+qiime diversity alpha-rarefaction \
+  --i-table unfiltered_table.qza \
+  --i-phylogeny rooted_tree.qza \
+  --p-max-depth 2000 \
+  --m-metadata-file METADATA.txt \
   --o-visualization diversity_2000/alpha_rarefaction.qzv
 ```
 
@@ -235,9 +256,9 @@ Going back to our DNA sequences, we can align our sequences using [MAFFT](https:
 
 ### Alignment and phylogeny
 ```
-qiime alignment mafft
-  --i-sequences representative_sequences.qza
-  --o-alignment aligned_representative_sequences
+qiime alignment mafft \
+  --i-sequences representative_sequences.qza \
+  --o-alignment aligned_representative_sequences \
 ```
 **Artifact outputs**
 * aligned_representative_sequences.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/blob/main/qiime_artifacts/aligned_representative_sequences.qza)
@@ -245,8 +266,8 @@ qiime alignment mafft
 You can also run a masked alignment if you want to mask certain patterns (eg. repetitions or conserved regions) in the sequences before the alignment: 
 
 ```
-qiime alignment mask
-  --i-alignment aligned_representative_sequences.qza
+qiime alignment mask \
+  --i-alignment aligned_representative_sequences.qza \
   --o-masked-alignment masked_aligned_representative_sequences
 ```
 **Artifact outputs**
@@ -256,16 +277,16 @@ qiime alignment mask
 We can visualize the alignment using a phylogenetic tree built with [FastTree](http://www.microbesonline.org/fasttree/). The tree can be unrooted, or rooted. QIIME doesn't have a function to visualize the trees, but we can export them and visualize them using other popular programs such as [iTOL](https://itol.embl.de) web interface or [ggtree](https://bioconductor.org/packages/release/bioc/html/ggtree.html) in R.
 
 ```
-qiime phylogeny fasttree
-  --i-alignment masked_aligned_representative_sequences.qza
+qiime phylogeny fasttree \
+  --i-alignment masked_aligned_representative_sequences.qza \
   --o-tree unrooted_tree
 ```
 **Artifact outputs**
 * unrooted_tree.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/blob/main/qiime_artifacts/unrooted_tree.qza)
 
 ```
-qiime phylogeny midpoint-root
-  --i-tree unrooted_tree.qza
+qiime phylogeny midpoint-root \
+  --i-tree unrooted_tree.qza \
   --o-rooted-tree rooted_tree
 ```
 **Artifact outputs**
