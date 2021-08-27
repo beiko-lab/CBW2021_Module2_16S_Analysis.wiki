@@ -126,13 +126,6 @@ qiime feature-table summarize --i-table unfiltered_table.qza --o-visualization t
 * table_summary.qza: [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/table_summary.qza)
 
 
-### Differential abundance
-
-```
-qiime
-```
-
-
 ## From the representative sequences
 ### Taxonomy classification
 Naive Bayes Classifiers provide highly accurate taxonomic classification along with low run times for microbiome studies. It is recommended to have your classifier trained on your own data, but there are pre-trained classifiers available on QIIME2's [resources page](https://docs.qiime2.org/2021.4/data-resources/), such as the [greengenes](https://greengenes.secondgenome.com) and [SILVA](https://www.arb-silva.de) classifiers. Greengenes is a smaller database for Archaea and Bacteria, and was last updated in 2013. SILVA is a is regurlarly updated and includes eukaryotes. If you have limited memory, it's better to use greengenes, but for this tutorial we will use a classifier trained on SILVA.
@@ -277,3 +270,49 @@ qiime phylogeny midpoint-root
 ```
 **Artifact outputs**
 * rooted_tree.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/blob/main/qiime_artifacts/rooted_tree.qza)
+
+
+## Back to the feature table
+### Differential abundance
+
+Compositional data can be corrected by rarefaction to calculate alpha and beta diversity metrics like the Shannon diversity index, or the Bray-Curtis dissimilarity index we calculated just above. Another way is to take a compositional approach to the statistical analysis by using Compositional Data Analysis (CoDA) methods which are methods based on ratios instead of proportions. These methods are based on data transformations (CLR, ILR, ALR...) presented in module 5. QIIME2 has two CoDA methods that identify which microbes have significantly different abundances between two communities: [ANCOM](https://docs.qiime2.org/2021.4/plugins/available/composition/ancom/) and [ALDEx2](https://library.qiime2.org/plugins/q2-aldex2/24/). We will use both and compare their results.
+
+If you remember from the lecture, log-transformations don't tolerate 0s so we need to add a small pseudo-counts to our tables.
+
+```
+qiime composition add-pseudocount
+  --i-table unfiltered_table.qza
+  --o-composition-table comp-table
+```
+**Artifact outputs**
+* comp-table.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/blob/main/qiime_artifacts/comp-table.qza)
+
+```
+qiime composition ancom
+  --i-table comp-gut-table.qza
+  --m-metadata-file sample-metadata.tsv
+  --m-metadata-column subject
+  --o-visualization ancom-subject.qzv
+```
+**Artifact outputs**
+* comp-table.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/blob/main/qiime_artifacts/comp-table.qza)
+
+**Question** : Which taxa are significantly different across samples?
+
+Let's try ALDEx2. This plugins also adds a pseudo-count, but it's integral in the plugin, so we will use the unfiltered_table as an input.
+
+```
+qiime aldex2 aldex2
+    --i-table unfiltered_table.qza
+    --m-metadata-file METADATA.txt
+    --m-metadata-column depth
+    --o-
+```
+**Artifact outputs**
+* comp-table.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/blob/main/qiime_artifacts/comp-table.qza)
+
+**Question** : Do you get the same result when using different methods?
+**Question** : If you had to repeat this analysis, which tools would you use?
+
+
+
