@@ -37,7 +37,7 @@ The structure of your folders should look like this
         `-- run*_            # Fastqs
     `-- METADATA.txt         # The metadata file
 |-- qiime_artifacts/         # Folder containing the results
-    `-- CBW_Willis_reads.qza # Reads artifact imported in QIIME2
+    `-- CBW_Willis_reads.qza # Reads artifact imported in QIIME2 that you need to download
     `-- DADA2_results/       # Results from denoising the sequencing data
         `-- table.qza
         `-- stats.qza
@@ -63,6 +63,12 @@ qiime tools import \
 ```
 **Output**
 * CBW_Willis_reads.qza: [download](http://quoc.ca/static/CBW_Willis_reads.qza)
+
+Since we won't run the import step ourselves to save time, we can just download the CBW_Willis_reads.qza file using wget: 
+
+```
+wget http://quoc.ca/static/CBW_Willis_reads.qza
+```
 
 ### Quality control
 
