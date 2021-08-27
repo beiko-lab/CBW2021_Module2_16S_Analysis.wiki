@@ -197,8 +197,14 @@ qiime diversity core-metrics-phylogenetic
 * weighted_unifrac_distance_matrix.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/diversity_2000/weighted_unifrac_distance_matrix.qza)
 * weighted_unifrac_pcoa_results.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/diversity_2000/weighted_unifrac_pcoa_results.qza)
 
+This is A LOT of information. We can start by looking at the beta-diversity plots. Remember, beta-diversity calculates the distance between two communities to tell us how similar (jaccard index) or dissimilar (bray-curtis index) they are. By including taxonomic information, we can calculate the UniFrac distance which uses the branch length between a set of taxa to determine if two communities are significantly different. The unweighted UniFrac distance uses presence/absence information of the taxa, whereas the weighted unifrac takes into consideration the relative abundances of each taxa to measure the differences between the microbial communities (eg. different environments). Each of these metrics are calculated between pairs of samples, therefore, they output a distance matrix. The distance matrix is used to make a PCoA plot that we can now visualize!
+
+**Question** : Do you see different groupings with different beta diversity metrics (ie. Bray-Curtis, Jaccard and UniFrac)?
+
+**Question** : 
 
 
+We can now investigate alpha diversity! Alpha diversity gives us information on the observed richness (Shannon), evenness (Pielou) or phylogenetic diversity (faith pd). We can compare the alpha diversity between groups by using the alpha-group-significance plugin:
 
 ```
 qiime diversity alpha-group-significance
@@ -206,6 +212,8 @@ qiime diversity alpha-group-significance
   --m-metadata-file METADATA.txt
   --o-visualization diversity_2000/alpha_PD_significance
 ```
+**Visualization outputs**
+* alpha_PD_significance.qzv : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/diversity_2000/alpha_PD_significance.qzv)
 
 ```
 qiime diversity alpha-group-significance
@@ -213,6 +221,13 @@ qiime diversity alpha-group-significance
   --m-metadata-file METADATA.txt
   --o-visualization diversity_2000/alpha_shannon_significance
 ```
+**Visualization outputs**
+* alpha_shannon_significance.qzv : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/diversity_2000/alpha_shannon_significance.qzv)
+
+**Question** : Are the beta and alpha diversity giving you the same patterns? Why or why not?
+
+**Question** : 
+
 
 ```
 qiime diversity alpha-rarefaction
@@ -223,27 +238,42 @@ qiime diversity alpha-rarefaction
   --o-visualization diversity_2000/alpha_rarefaction.qzv
 ```
 
+Going back to our DNA sequences, we can align our sequences using [MAFFT](https://mafft.cbrc.jp/alignment/software/) to inspect evolutionary relationships between the microbes in the sampled community.
+
 ### Alignment and phylogeny
 ```
 qiime alignment mafft
   --i-sequences representative_sequences.qza
   --o-alignment aligned_representative_sequences
 ```
+**Artifact outputs**
+* aligned_representative_sequences.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/blob/main/qiime_artifacts/aligned_representative_sequences.qza)
+
+You can also run a masked alignment if you want to mask certain patterns (eg. repetitions or conserved regions) in the sequences before the alignment: 
 
 ```
 qiime alignment mask
   --i-alignment aligned_representative_sequences.qza
   --o-masked-alignment masked_aligned_representative_sequences
 ```
+**Artifact outputs**
+* masked_aligned_representative_sequences.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/blob/main/qiime_artifacts/masked_aligned_representative_sequences.qza)
+
+
+We can visualize the alignment using a phylogenetic tree built with [FastTree](http://www.microbesonline.org/fasttree/). The tree can be unrooted, or rooted. QIIME doesn't have a function to visualize the trees, but we can export them and visualize them using other popular programs such as [iTOL](https://itol.embl.de) web interface or [ggtree](https://bioconductor.org/packages/release/bioc/html/ggtree.html) in R.
 
 ```
 qiime phylogeny fasttree
   --i-alignment masked_aligned_representative_sequences.qza
   --o-tree unrooted_tree
 ```
+**Artifact outputs**
+* unrooted_tree.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/blob/main/qiime_artifacts/unrooted_tree.qza)
 
 ```
 qiime phylogeny midpoint-root
   --i-tree unrooted_tree.qza
   --o-rooted-tree rooted_tree
 ```
+**Artifact outputs**
+* rooted_tree.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/blob/main/qiime_artifacts/rooted_tree.qza)
