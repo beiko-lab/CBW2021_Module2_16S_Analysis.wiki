@@ -9,9 +9,8 @@ Commonly used marker genes for microbiome analysis include the 16S ribosomal RNA
 
 
 After this lab you will be able to:
-* 
-*
-* 
+* Conduct an end-to-end microbiome analysis using QIIME2 
+* Know of many tools available to conduct statistical and diversity analyses
 
 ## Getting started
 QIIME2 is recommended to be run in an independent conda environment to ensure consistency between different versions of the packages it uses. [Here](https://docs.qiime2.org/2021.4/install/) are the instructions for installation. For this instance, a qiime2 environment was already installed, it just needs to be activated.
