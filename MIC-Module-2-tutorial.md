@@ -32,6 +32,9 @@ The sequencing data will be in multiple FASTQ files. Each FASTQ file contains th
 The structure of your folders should look like this 
 ```
 <ROOT>
+|-- README.md                # Read me file
+|-- download_Willis_et_al_data.sh # Bash script to retrieve reads from EBI
+|-- qiime_commands.sh        # Bash script to run all qiime commands at once
 |-- sequence data/           # Folder with collected data
     `-- raw reads/           # Folder with the raw reads in FASTQ format
         `-- manifest.txt     # Manifest file
