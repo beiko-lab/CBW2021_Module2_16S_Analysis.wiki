@@ -355,7 +355,7 @@ qiime composition ancom \
   --o-visualization ancom-size.qzv
 ```
 **Visualization outputs**
-* ancom-size.qzv : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_solutions/ancom-size.qzv) / [visualize](https://view.qiime2.org/visualization/?type=html&src=https://quoc.ca/data-artifact?result_id=175)
+* ancom-size.qzv : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_solutions/ancom-size.qzv) / [visualize](https://view.qiime2.org/visualization/?type=html&src=https://quoc.ca/data-artifact?result_id=174)
 
 **Question** : Which taxa are significantly different across different size fraction samples? Can you find their taxonomic ID?
 
