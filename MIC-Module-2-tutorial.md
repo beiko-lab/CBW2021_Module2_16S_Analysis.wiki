@@ -139,13 +139,13 @@ qiime dada2 denoise-paired \
   --verbose #verbose can be added to any command line to print the details of what the computer is doing
 ```
 **Output**
-* unfiltered_table.qza: [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_solutions/unfiltered_table.qza)
-* representative_sequences.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_solutions/representative_sequences.qza)
-* denoise_stats.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_solutions/denoise_stats.qza)
+* unfiltered_table.qza: [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/unfiltered_table.qza)
+* representative_sequences.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/representative_sequences.qza)
+* denoise_stats.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/denoise_stats.qza)
 
 Denoising can take ~30mins, so we will use the outputs above that we cooked in advance! The outputs are the foundation for the rest of this analysis. 
 
-## From the [feature table](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_solutions/unfiltered_table.qza)
+## From the [feature table](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/unfiltered_table.qza)
 
 The feature table is a BIOM table of samples x ASVs. ASVs can be referred as the features, and each one has a strictly positive frequency per sample. Remember, this data is compositional, meaning they have an irrelevant constant sum imposed by the sequencer, independent from the initial microbial load. We can inspect the summary statistics:
 
@@ -204,7 +204,7 @@ qiime alignment mafft \
   --o-alignment aligned_representative_sequences
 ```
 **Artifact outputs**
-* aligned_representative_sequences.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/blob/main/qiime_solutions/aligned_representative_sequences.qza)
+* aligned_representative_sequences.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_solutions/aligned_representative_sequences.qza)
 
 You can also run a masked alignment if you want to mask certain patterns (eg. repetitions or conserved regions) in the sequences before the alignment: 
 
@@ -214,7 +214,7 @@ qiime alignment mask \
   --o-masked-alignment masked_aligned_representative_sequences
 ```
 **Artifact outputs**
-* masked_aligned_representative_sequences.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/blob/main/qiime_solutions/masked_aligned_representative_sequences.qza)
+* masked_aligned_representative_sequences.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_solutions/masked_aligned_representative_sequences.qza)
 
 
 We can visualize the alignment using a phylogenetic tree built with [FastTree](http://www.microbesonline.org/fasttree/). The tree can be unrooted, or rooted. QIIME doesn't have a function to visualize the trees, but we can export them and visualize them using other popular programs such as [iTOL](https://itol.embl.de) web interface or [ggtree](https://bioconductor.org/packages/release/bioc/html/ggtree.html) in R.
@@ -226,7 +226,7 @@ qiime phylogeny fasttree \
   --o-tree unrooted_tree
 ```
 **Artifact outputs**
-* unrooted_tree.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/blob/main/qiime_solutions/unrooted_tree.qza)
+* unrooted_tree.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_solutions/unrooted_tree.qza)
 
 We can also make a midpoint-rooted tree which finds the midpoint of the longest path between a pair of leaves (two ASVs) and puts the root right there.
 
@@ -236,7 +236,7 @@ qiime phylogeny midpoint-root \
   --o-rooted-tree rooted_tree
 ```
 **Artifact outputs**
-* rooted_tree.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/blob/main/qiime_solutions/rooted_tree.qza)
+* rooted_tree.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_solutions/rooted_tree.qza)
 
 Here's the rooted tree visualized on iTol:
 
@@ -257,14 +257,14 @@ qiime diversity core-metrics-phylogenetic \
   --m-metadata-file METADATA.txt
 ```
 **Visualization outputs**
-* bray_curtis_emperor.qzv : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_solutions/diversity_2000/bray_curtis_emperor.qzv)
+* bray_curtis_emperor.qzv : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_solutions/diversity_2000/bray_curtis_emperor.qzv) / [visualize](https://view.qiime2.org/visualization/?type=html&src=https://quoc.ca/data-artifact?result_id=212)
 * jaccard_emperor.qzv : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_solutions/diversity_2000/jaccard_emperor.qzv)
 * unweighted_unifrac_emperor.qzv : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_solutions/diversity_2000/unweighted_unifrac_emperor.qzv)
 * weighted_unifrac_emperor.qzv : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_solutions/diversity_2000/weighted_unifrac_emperor.qzv)
 
 **Artifact outputs**
-* bray_curtis_distance_matrix.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/blob/main/qiime_solutions/diversity_2000/bray_curtis_distance_matrix.qza)
-* bray_curtis_pcoa_results.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/tree/main/qiime_solutions/diversity_2000)
+* bray_curtis_distance_matrix.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_solutions/diversity_2000/bray_curtis_distance_matrix.qza)
+* bray_curtis_pcoa_results.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_solutions/diversity_2000/bray_curtos_pcoa_results.qza)
 * evenness_vector.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_solutions/diversity_2000/evenness_vector.qza)
 * faith_pd_vector.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_solutions/diversity_2000/faith_pd_vector.qza)
 * jaccard_distance_matrix.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_solutions/diversity_2000/jaccard_distance_matrix.qza)
@@ -291,7 +291,7 @@ qiime diversity alpha-group-significance \
   --o-visualization diversity_2000/alpha_PD_significance
 ```
 **Visualization outputs**
-* alpha_PD_significance.qzv : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_solutions/diversity_2000/alpha_PD_significance.qzv)
+* alpha_PD_significance.qzv : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_solutions/diversity_2000/alpha_PD_significance.qzv) / [visualize](https://view.qiime2.org/visualization/?type=html&src=https://quoc.ca/data-artifact?result_id=237)
 
 ```
 qiime diversity alpha-group-significance \
@@ -300,7 +300,7 @@ qiime diversity alpha-group-significance \
   --o-visualization diversity_2000/alpha_shannon_significance
 ```
 **Visualization outputs**
-* alpha_shannon_significance.qzv : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_solutions/diversity_2000/alpha_shannon_significance.qzv)
+* alpha_shannon_significance.qzv : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_solutions/diversity_2000/alpha_shannon_significance.qzv) / [visualize](https://view.qiime2.org/visualization/?type=html&src=https://quoc.ca/data-artifact?result_id=196)
 
 **Question** : Are the beta and alpha diversity giving you the same patterns? Why or why not?
 
@@ -317,7 +317,7 @@ qiime diversity alpha-rarefaction \
   --o-visualization diversity_2000/alpha_rarefaction.qzv
 ```
 **Visualization outputs**
-* alpha_rarefaction.qzv : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/blob/main/qiime_solutions/alpha_rarefaction.qzv) / [visualize](https://view.qiime2.org/visualization/?type=html&src=https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/blob/main/qiime_solutions/alpha_rarefaction.qzv)
+* alpha_rarefaction.qzv : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_solutions/diversity_2000/alpha_rarefaction.qzv) / [visualize](https://view.qiime2.org/visualization/?type=html&src=https://quoc.ca/data-artifact?result_id=238)
 
 
 ## Back to the feature table
@@ -334,7 +334,7 @@ qiime feature-table filter-features \
   --o-filtered-table abund-filtered-table.qza
 ```
 **Artifact outputs**
-* abund-filtered-table.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/blob/main/qiime_solutions/abund-filtered-table.qza)
+* abund-filtered-table.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_solutions/abund-filtered-table.qza)
 
 
 If you remember from the lecture, log-transformations don't tolerate 0s so we need to add a small pseudo-counts to our tables. 
@@ -345,7 +345,7 @@ qiime composition add-pseudocount \
   --o-composition-table comp-table
 ```
 **Artifact outputs**
-* comp-table.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/blob/main/qiime_solutions/comp-table.qza)
+* comp-table.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_solutions/comp-table.qza)
 
 ```
 qiime composition ancom \
@@ -355,7 +355,7 @@ qiime composition ancom \
   --o-visualization ancom-size.qzv
 ```
 **Visualization outputs**
-* ancom-size.qzv : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/blob/main/qiime_solutions/ancom-size.qzv)
+* ancom-size.qzv : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_solutions/ancom-size.qzv) / [visualize](https://view.qiime2.org/visualization/?type=html&src=https://quoc.ca/data-artifact?result_id=175)
 
 **Question** : Which taxa are significantly different across different size fraction samples? Can you find their taxonomic ID?
 
