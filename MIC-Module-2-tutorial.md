@@ -100,7 +100,7 @@ qiime demux summarize \
 ```
 
 **Output**
-* qual_viz.qzv: [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/qual_viz.qzv)
+* qual_viz.qzv: [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_solutions/qual_viz.qzv) / [visualize](https://view.qiime2.org/visualization/?type=html&src=https://quoc.ca/data-artifact?result_id=181)
 
 QIIME has an interface that can view .qza or .qzv files. One motivation to view a qza files is to inspect it's provenance (telling you from which file it comes from, with which parameters it was generated). Qzv are visualizations that we will generate throughout the tutorial. To see them, you have to download the file to your local machine.
 1. Type your public ip in a browser
@@ -139,13 +139,13 @@ qiime dada2 denoise-paired \
   --verbose #verbose can be added to any command line to print the details of what the computer is doing
 ```
 **Output**
-* unfiltered_table.qza: [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/unfiltered_table.qza)
-* representative_sequences.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/representative_sequences.qza)
-* denoise_stats.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/denoise_stats.qza)
+* unfiltered_table.qza: [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_solutions/unfiltered_table.qza)
+* representative_sequences.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_solutions/representative_sequences.qza)
+* denoise_stats.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_solutions/denoise_stats.qza)
 
 Denoising can take ~30mins, so we will use the outputs above that we cooked in advance! The outputs are the foundation for the rest of this analysis. 
 
-## From the [feature table](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/unfiltered_table.qza)
+## From the [feature table](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_solutions/unfiltered_table.qza)
 
 The feature table is a BIOM table of samples x ASVs. ASVs can be referred as the features, and each one has a strictly positive frequency per sample. Remember, this data is compositional, meaning they have an irrelevant constant sum imposed by the sequencer, independent from the initial microbial load. We can inspect the summary statistics:
 
@@ -153,9 +153,9 @@ The feature table is a BIOM table of samples x ASVs. ASVs can be referred as the
 qiime feature-table summarize --i-table unfiltered_table.qza --o-visualization table_summary
 ```
 **Output**
-* table_summary.qzv: [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/table_summary.qzv)
+* table_summary.qzv: [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_solutions/table_summary.qzv) / [visualize](https://view.qiime2.org/visualization/?type=html&src=https://quoc.ca/data-artifact?result_id=190)
 
-(Remember to view qzv files, we need to download them to our local machine then upload them to QIIME2's Viewer)
+(Remember to view the exact qzv files we create on our instance, we need to download them to our local machine then upload them to QIIME2's Viewer, but you can use the visualize link here as a backup)
 
 **Question** : Did we lose any samples during denoising? In which scenario would you lose a sample during denoising?
 
@@ -191,10 +191,7 @@ qiime taxa barplot \
   --o-visualization taxa-bar-plots
 ```
 **Output**
-* taxa-bar-plots.qza: [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_solutions/taxa-bar-plots.qzv)
-
-
-(Remember to view qzv files, we need to download them to our local machine then upload them to QIIME2's Viewer)
+* taxa-bar-plots.qza: [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_solutions/taxa-bar-plots.qzv) / [visualize](https://view.qiime2.org/visualization/?type=html&src=https://quoc.ca/data-artifact?result_id=87)
 
 
 ### Alignment and phylogeny
@@ -207,7 +204,7 @@ qiime alignment mafft \
   --o-alignment aligned_representative_sequences
 ```
 **Artifact outputs**
-* aligned_representative_sequences.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/blob/main/qiime_artifacts/aligned_representative_sequences.qza)
+* aligned_representative_sequences.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/blob/main/qiime_solutions/aligned_representative_sequences.qza)
 
 You can also run a masked alignment if you want to mask certain patterns (eg. repetitions or conserved regions) in the sequences before the alignment: 
 
@@ -217,7 +214,7 @@ qiime alignment mask \
   --o-masked-alignment masked_aligned_representative_sequences
 ```
 **Artifact outputs**
-* masked_aligned_representative_sequences.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/blob/main/qiime_artifacts/masked_aligned_representative_sequences.qza)
+* masked_aligned_representative_sequences.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/blob/main/qiime_solutions/masked_aligned_representative_sequences.qza)
 
 
 We can visualize the alignment using a phylogenetic tree built with [FastTree](http://www.microbesonline.org/fasttree/). The tree can be unrooted, or rooted. QIIME doesn't have a function to visualize the trees, but we can export them and visualize them using other popular programs such as [iTOL](https://itol.embl.de) web interface or [ggtree](https://bioconductor.org/packages/release/bioc/html/ggtree.html) in R.
@@ -229,7 +226,7 @@ qiime phylogeny fasttree \
   --o-tree unrooted_tree
 ```
 **Artifact outputs**
-* unrooted_tree.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/blob/main/qiime_artifacts/unrooted_tree.qza)
+* unrooted_tree.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/blob/main/qiime_solutions/unrooted_tree.qza)
 
 We can also make a midpoint-rooted tree which finds the midpoint of the longest path between a pair of leaves (two ASVs) and puts the root right there.
 
@@ -239,7 +236,7 @@ qiime phylogeny midpoint-root \
   --o-rooted-tree rooted_tree
 ```
 **Artifact outputs**
-* rooted_tree.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/blob/main/qiime_artifacts/rooted_tree.qza)
+* rooted_tree.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/blob/main/qiime_solutions/rooted_tree.qza)
 
 Here's the rooted tree visualized on iTol:
 
@@ -260,25 +257,25 @@ qiime diversity core-metrics-phylogenetic \
   --m-metadata-file METADATA.txt
 ```
 **Visualization outputs**
-* bray_curtis_emperor.qzv : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/diversity_2000/bray_curtis_emperor.qzv)
-* jaccard_emperor.qzv : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/diversity_2000/jaccard_emperor.qzv)
-* unweighted_unifrac_emperor.qzv : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/diversity_2000/unweighted_unifrac_emperor.qzv)
-* weighted_unifrac_emperor.qzv : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/diversity_2000/weighted_unifrac_emperor.qzv)
+* bray_curtis_emperor.qzv : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_solutions/diversity_2000/bray_curtis_emperor.qzv)
+* jaccard_emperor.qzv : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_solutions/diversity_2000/jaccard_emperor.qzv)
+* unweighted_unifrac_emperor.qzv : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_solutions/diversity_2000/unweighted_unifrac_emperor.qzv)
+* weighted_unifrac_emperor.qzv : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_solutions/diversity_2000/weighted_unifrac_emperor.qzv)
 
 **Artifact outputs**
-* bray_curtis_distance_matrix.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/blob/main/qiime_artifacts/diversity_2000/bray_curtis_distance_matrix.qza)
-* bray_curtis_pcoa_results.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/tree/main/qiime_artifacts/diversity_2000)
-* evenness_vector.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/diversity_2000/evenness_vector.qza)
-* faith_pd_vector.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/diversity_2000/faith_pd_vector.qza)
-* jaccard_distance_matrix.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/diversity_2000/jaccard_distance_matrix.qza)
-* jaccard_pcoa_results.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/diversity_2000/jaccard_pcoa_results.qza)
-* observed_features_vector.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/diversity_2000/observed_features_vector.qza)
-* rarefied_table.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/diversity_2000/rarefied_table.qza)
-* shannon_vector.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/diversity_2000/shannon_vector.qza)
-* unweighted_unifrac_distance_matrix.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/diversity_2000/unweighted_unifrac_distance_matrix.qza)
-* unweighted_unifrac_pcoa_results.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/diversity_2000/unweighted_unifrac_pcoa_results.qza)
-* weighted_unifrac_distance_matrix.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/diversity_2000/weighted_unifrac_distance_matrix.qza)
-* weighted_unifrac_pcoa_results.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/diversity_2000/weighted_unifrac_pcoa_results.qza)
+* bray_curtis_distance_matrix.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/blob/main/qiime_solutions/diversity_2000/bray_curtis_distance_matrix.qza)
+* bray_curtis_pcoa_results.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/tree/main/qiime_solutions/diversity_2000)
+* evenness_vector.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_solutions/diversity_2000/evenness_vector.qza)
+* faith_pd_vector.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_solutions/diversity_2000/faith_pd_vector.qza)
+* jaccard_distance_matrix.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_solutions/diversity_2000/jaccard_distance_matrix.qza)
+* jaccard_pcoa_results.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_solutions/diversity_2000/jaccard_pcoa_results.qza)
+* observed_features_vector.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_solutions/diversity_2000/observed_features_vector.qza)
+* rarefied_table.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_solutions/diversity_2000/rarefied_table.qza)
+* shannon_vector.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_solutions/diversity_2000/shannon_vector.qza)
+* unweighted_unifrac_distance_matrix.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_solutions/diversity_2000/unweighted_unifrac_distance_matrix.qza)
+* unweighted_unifrac_pcoa_results.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_solutions/diversity_2000/unweighted_unifrac_pcoa_results.qza)
+* weighted_unifrac_distance_matrix.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_solutions/diversity_2000/weighted_unifrac_distance_matrix.qza)
+* weighted_unifrac_pcoa_results.qza : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_solutions/diversity_2000/weighted_unifrac_pcoa_results.qza)
 
 This is A LOT of information. We can start by looking at the beta-diversity plots. Remember, beta-diversity calculates the distance between two communities to tell us how similar (jaccard index) or dissimilar (bray-curtis index) they are. By including taxonomic information, we can calculate the UniFrac distance which uses the branch length between a set of taxa to determine if two communities are significantly different. The unweighted UniFrac distance uses presence/absence information of the taxa, whereas the weighted unifrac takes into consideration the relative abundances of each taxa to measure the differences between the microbial communities (eg. different environments). Each of these metrics are calculated between pairs of samples, therefore, they output a distance matrix. The distance matrix is used to make a PCoA plot that we can now visualize!
 
@@ -294,7 +291,7 @@ qiime diversity alpha-group-significance \
   --o-visualization diversity_2000/alpha_PD_significance
 ```
 **Visualization outputs**
-* alpha_PD_significance.qzv : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/diversity_2000/alpha_PD_significance.qzv)
+* alpha_PD_significance.qzv : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_solutions/diversity_2000/alpha_PD_significance.qzv)
 
 ```
 qiime diversity alpha-group-significance \
@@ -303,7 +300,7 @@ qiime diversity alpha-group-significance \
   --o-visualization diversity_2000/alpha_shannon_significance
 ```
 **Visualization outputs**
-* alpha_shannon_significance.qzv : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/diversity_2000/alpha_shannon_significance.qzv)
+* alpha_shannon_significance.qzv : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_solutions/diversity_2000/alpha_shannon_significance.qzv)
 
 **Question** : Are the beta and alpha diversity giving you the same patterns? Why or why not?
 
@@ -320,7 +317,7 @@ qiime diversity alpha-rarefaction \
   --o-visualization diversity_2000/alpha_rarefaction.qzv
 ```
 **Visualization outputs**
-* alpha_rarefaction.qzv : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/blob/main/qiime_solutions/alpha_rarefaction.qzv)
+* alpha_rarefaction.qzv : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/blob/main/qiime_solutions/alpha_rarefaction.qzv) / [visualize](https://view.qiime2.org/visualization/?type=html&src=https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/blob/main/qiime_solutions/alpha_rarefaction.qzv)
 
 
 ## Back to the feature table
