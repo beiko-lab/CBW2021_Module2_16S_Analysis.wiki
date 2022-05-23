@@ -13,7 +13,7 @@ After this lab you will be able to:
 * Know of many tools available to conduct statistical and diversity analyses
 
 ## Getting started
-QIIME2 is recommended to be run in an independent conda environment to ensure consistency between different versions of the packages it uses. [Here](https://docs.qiime2.org/2021.4/install/) are the instructions for installation. For this instance, a qiime2 environment was already installed, it just needs to be activated.
+QIIME2 is recommended to be run in an independent conda environment to ensure consistency between different versions of the packages it uses. [Here](https://docs.qiime2.org/2022.2/install/native/#install-qiime-2-within-a-conda-environment) are the instructions for installation. For this instance, a qiime2 environment was already installed, it just needs to be activated.
 
 ```
 source activate qiime2-2022.2
@@ -60,21 +60,23 @@ You can do this step yourself, but for this live lab, we will start with the alr
 First, we will cd (change directory) to move to our workspace
 ```
 cd workspace/
+mkdir Module2
+cd Module2
 ```
-Then, we will create a hard link of the qiime artifacts into our workspace in case we run into problems during the tutorial. In that case, you can always refer to the pre-cooked files.
+Then, we will create a soft link of the qiime artifacts into our workspace so you can use the pre-cooked files for the commands that take a long time to run. A soft link is used to tell your computer where some files are, without having to copy them and take extra space on your hard drive.
 ```
-ln -s ~/CourseData/MIC_data/Module2/qiime_artifacts/
+ln -s ~/CourseData/Module2/qiime_artifacts/
 ```
 Now, let's just move to the qiime_artifacts folder.
 ```
 cd qiime_artifacts/
 ```
-From here on, let's just use wget to retrieve the .qza from the web.
+From here on, let's just use wget to retrieve the already imported .qza reads from the web.
 ```
 wget http://quoc.ca/static/CBW_Willis_reads.qza
 ```
 
-If you want to try to fetch the dataset from EBI yourself, you can run ``` bash download_Willis_et_al_data.sh ``` bash script, but it is time consuming (~30 mins). The bash script downloads the FASTQ files from the EBI database, and creates a [manifest](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/blob/main/sequence_data/MANIFEST.txt) file which is a text file with three columns. Manifest files guide the import in QIIME2 by providing the sample name, the file path to the FASTQ, and the direction of each file if the data has paired reads (either reverse or forward). 
+If you want to try to fetch the dataset from EBI yourself on your own time, you can run ``` bash download_Willis_et_al_data.sh ``` bash script, but it is time consuming (~30 mins). The bash script downloads the FASTQ files from the EBI database, and creates a [manifest](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/blob/main/sequence_data/MANIFEST.txt) file which is a text file with three columns. Manifest files guide the import in QIIME2 by providing the sample name, the file path to the FASTQ, and the direction of each file if the data has paired reads (either reverse or forward). 
 
 Once the manifest file is ready, you can just use the qiime import function:
 
@@ -90,7 +92,7 @@ qiime tools import \
 
 ### Quality control
 
-Let's start here. The sequences first undergo quality control, where we decide on a quality trimming threshold based on the quality profiles of the reads. During sequencing, each base called is given a base calling accuracy metric measured with Phred quality scores. The goal is to retain the most bases so the read is long enough to be informative, while removing bases that have low quality scores since they can increase the risk of false-positives. QIIME2 has a visualizer that helps you decide on a threshold. 
+Let's start here. The sequences first undergo quality control, where we decide on a quality trimming threshold based on the quality profiles of the reads. During sequencing, each base called is given a base calling accuracy metric measured with Phred quality scores. The goal is to retain the most bases so the read is long enough to be informative, while removing bases that have low quality scores since they can increase the risk of false-positives. Careful when you are trimming your reads: it is equally important to keep at least 20nt (by default) overlap between your forward and reverse reads to have a successful joining step. QIIME2 has a visualizer that helps you decide on a threshold based on average quality scores.
 
 This table adapted from [Wikipedia](https://en.wikipedia.org/wiki/Phred_quality_score) can help us interpret quality scores. Generally, a score >20 is acceptable, and >30 is really good.
 
@@ -114,13 +116,13 @@ qiime demux summarize \
 **Output**
 * qual_viz.qzv: [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_solutions/qual_viz.qzv) / [visualize](https://view.qiime2.org/visualization/?type=html&src=https://quoc.ca/data-artifact?result_id=181)
 
-QIIME has an interface that can view .qza or .qzv files. One motivation to view a qza files is to inspect it's provenance (telling you from which file it comes from, with which parameters it was generated). Qzv are visualizations that we will generate throughout the tutorial. To see them, you have to download the file to your local machine.
+QIIME has an interface that can view .qza or .qzv files. Among others, one motivation to view a qza file is to inspect it's provenance. Provenance files keep track of which file the qzv comes from, and with which parameters it was generated. Qzvs are visualizations that we will generate throughout the tutorial. To see them, you have to download the file to your local machine.
 1. Type your public ip in a browser
 2. Download the .qzv we want to see into a repository in your computer
 3. Open [QIIME's Viewer](https://view.qiime2.org)
 4. Upload the .qzv to QIIME's Viewer
 
-Another option when the files are in your local machine is to use qiime's view command which will open a browser. Careful, to run this, you need to be in the correct environment (QIIME2's) and correct repository with your files of interest.
+Another option when the files are in your local machine is to use qiime's view command from your terminal which will open up the visualization in a browser. Careful, to run this, you need to be in the correct environment (QIIME2's) and correct repository with your files of interest.
 
 ```
 qiime tools view \
@@ -138,6 +140,8 @@ This function randomly samples 10 000 of your reads without replacement, and pre
 ## Clustering 16S sequences
 
 From the quality score boxplot, we decided to trim our sequences at 240 for both forward and reverse reads. I also ran the table with a different trim length, and will leave the file in the [qiime_solutions/f290r240/](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/tree/main/qiime_solutions/f290r240) if you want to compare it on your own time. While the original authors clustered their sequences into OTUs, we will make ASVs using DADA2. DADA2 clusters sequences based on quality score, and discards reads that have a high probability to be an error.
+
+Denoising can take ~30mins, so we will use the outputs below that we cooked in advance! The outputs are the foundation for the rest of this analysis. 
 
 ```
 qiime dada2 denoise-paired \
@@ -157,8 +161,6 @@ qiime dada2 denoise-paired \
 
 <img src="https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/blob/main/qiime_solutions/images/DADA2_output.png" width="600">
 
-
-Denoising can take ~30mins, so we will use the outputs above that we cooked in advance! The outputs are the foundation for the rest of this analysis. 
 
 ## From the [feature table](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_artifacts/unfiltered_table.qza)
 
