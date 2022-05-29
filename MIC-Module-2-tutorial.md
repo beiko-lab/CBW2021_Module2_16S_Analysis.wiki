@@ -78,7 +78,7 @@ wget http://quoc.ca/static/CBW_Willis_reads.qza
 
 If you want to try to fetch the dataset from EBI yourself on your own time, you can run ``` bash download_Willis_et_al_data.sh ``` bash script, but it is time consuming (~30 mins). The bash script downloads the FASTQ files from the EBI database, and creates a [manifest](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/blob/main/sequence_data/MANIFEST.txt) file which is a text file with three columns. Manifest files guide the import in QIIME2 by providing the sample name, the file path to the FASTQ, and the direction of each file if the data has paired reads (either reverse or forward). 
 
-Once the manifest file is ready, you can just use the qiime import function:
+Once the manifest file is ready after you successfully ran ``` bash download_Willis_et_al_data.sh ```, you can just use the qiime import function:
 
 ```
 qiime tools import \
@@ -185,7 +185,7 @@ It's hard to make ASVs interesting, so let's add their taxonomic identification.
 
 First, we need to download the classifier from QIIME2's database.
 ```
-wget https://data.qiime2.org/2021.4/common/gg-13-8-99-nb-classifier.qza
+wget https://data.qiime2.org/2022.2/common/gg-13-8-99-nb-classifier.qza
 ```
 Then, we can classify our data.
 
@@ -374,7 +374,7 @@ qiime composition ancom \
 **Visualization outputs**
 * ancom-size.qzv : [download](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/raw/main/qiime_solutions/ancom-size.qzv) / [visualize](https://view.qiime2.org/visualization/?type=html&src=https://quoc.ca/data-artifact?result_id=174)
 
-**Question** : Which taxa are significantly different across different size fraction samples? Can you find their taxonomic ID?
+**Question** : Which taxa are significantly different across different 16S variable region samples? Can you find their taxonomic ID?
 
 Let's return the same previous command, but change the metadata-column to Depth this time.
 
