@@ -13,7 +13,7 @@ After this lab you will be able to:
 * Know of many tools available to conduct statistical and diversity analyses
 
 ## Getting started
-QIIME2 is recommended to be run in an independent conda environment to ensure consistency between different versions of the packages it uses. [Here](https://docs.qiime2.org/2022.8/install/native/#install-qiime-2-within-a-conda-environment) are the instructions for installation. For this instance, a qiime2 environment was already installed, it just needs to be activated.
+QIIME2 is recommended to be run in an independent conda environment to ensure consistency between different versions of the packages it uses. For this instance, a qiime2 environment was already installed, it just needs to be activated. [Here](https://docs.qiime2.org/2022.8/install/native/#install-qiime-2-within-a-conda-environment) are the instructions for installation.
 
 ```
 source activate qiime2-2022.8
@@ -80,7 +80,7 @@ If you want to try to fetch the dataset from EBI yourself on your own time, you 
 Once the manifest file is ready after you successfully ran ``` bash download_Willis_et_al_data.sh ```, you can just use the qiime import function:
 
 ```
-qiime tools import \
+# qiime tools import \
   --type 'SampleData[PairedEndSequencesWithQuality]' \
   --input-path import_to_qiime \
   --output-path CBW_Willis_reads
@@ -145,7 +145,7 @@ From the quality score boxplot, we decided to trim our sequences at 240 for both
 Denoising can take ~30mins, so we will use the outputs below that we cooked in advance! The outputs are the foundation for the rest of this analysis. 
 
 ```
-qiime dada2 denoise-paired \
+# qiime dada2 denoise-paired \
   --i-demultiplexed-seqs CBW_Willis_reads.qza \
   --p-trunc-len-f 240 \
   --p-trunc-len-r 240 \
@@ -184,10 +184,10 @@ qiime feature-table summarize --i-table unfiltered_table.qza --o-visualization t
 ### Taxonomy classification
 It's hard to make ASVs interesting, so let's add their taxonomic identification. Naive Bayes Classifiers provide highly accurate taxonomic classification along with low run times for microbiome studies. It is recommended to use a classifier trained on your own data, but it can take a lot of time, and there are pre-trained classifiers available on QIIME2's [resources page](https://docs.qiime2.org/2021.4/data-resources/), such as the [greengenes](https://greengenes.secondgenome.com) and [SILVA](https://www.arb-silva.de) classifiers. Greengenes is a smaller database for Archaea and Bacteria, and was last updated in 2013. SILVA is a is regurlarly updated and includes eukaryotes. If you have a lot of memory, it's better to use SILVA, but for this tutorial we will use a classifier trained on greengenes. 
 
-First, we need to download the classifier from QIIME2's database. In this tutorial, it is already downloaded for you in the qiime_artifacts folder, but if it weren't you could download it using this command:
+First, we need to download the classifier from QIIME2's database. In this tutorial, it is already downloaded for you in the qiime_artifacts folder, but if it weren't you could download it using this command (uncomment it if you need to download it):
 
 ```
-wget https://data.qiime2.org/2022.2/common/gg-13-8-99-nb-classifier.qza
+# wget https://data.qiime2.org/2022.2/common/gg-13-8-99-nb-classifier.qza
 ```
 Then, we can classify our data.
 
