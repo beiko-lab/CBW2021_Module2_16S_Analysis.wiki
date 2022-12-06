@@ -41,11 +41,12 @@ The structure of your folders should look like this
         `-- run*_            # Fastqs
     `-- METADATA.txt         # The metadata file
 |-- qiime_artifacts/         # Folder containing the results
-    `-- CBW_Willis_reads.qza # Reads artifact imported in QIIME2 that you need to download
+    `-- CBW_Willis_reads.qza # Reads artifact imported in QIIME2 already downloaded
     `-- DADA2_results/       # Results from denoising the sequencing data
         `-- table.qza
         `-- stats.qza
         `-- representative_sequences.qza
+    `-- classifier.qza       # Classifier already downloaded
     `-- METADATA.txt         # The metadata file
 |-- qiime_solutions/         # Intermediate files of expected outputs
 
@@ -71,10 +72,8 @@ Now, let's just move to the qiime_artifacts folder.
 ```
 cd qiime_artifacts/
 ```
-From here on, let's just use wget to retrieve the already imported .qza reads from the web.
-```
-wget http://quoc.ca/static/CBW_Willis_reads.qza
-```
+
+The first thing we need are the sequences, and since we are using a publicly available dataset, it can take some time to download and import the data to qiime so the sequences were already imported as CBW_Willis_reads.qza.
 
 If you want to try to fetch the dataset from EBI yourself on your own time, you can run ``` bash download_Willis_et_al_data.sh ``` bash script, but it is time consuming (~30 mins). The bash script downloads the FASTQ files from the EBI database, and creates a [manifest](https://github.com/beiko-lab/CBW2021_Module2_16S_Analysis/blob/main/sequence_data/MANIFEST.txt) file which is a text file with three columns. Manifest files guide the import in QIIME2 by providing the sample name, the file path to the FASTQ, and the direction of each file if the data has paired reads (either reverse or forward). 
 
@@ -92,7 +91,9 @@ qiime tools import \
 
 ### Quality control
 
-Let's start here. The sequences first undergo quality control, where we decide on a quality trimming threshold based on the quality profiles of the reads. During sequencing, each base called is given a base calling accuracy metric measured with Phred quality scores. The goal is to retain the most bases so the read is long enough to be informative, while removing bases that have low quality scores since they can increase the risk of false-positives. Careful when you are trimming your reads: it is equally important to keep at least 20nt (by default) overlap between your forward and reverse reads to have a successful joining step. QIIME2 has a visualizer that helps you decide on a threshold based on average quality scores.
+Let's start here. The sequences first undergo quality control, where we remove primers, adapters and decide on a quality trimming threshold based on the quality profiles of the reads. Primers and adapters can be removed using [cutadapt](https://cutadapt.readthedocs.io/en/stable/). For our data, they have already been removed.
+
+During sequencing, each base called is given a base calling accuracy metric measured with Phred quality scores. The goal is to retain the most bases so the read is long enough to be informative, while removing bases that have low quality scores since they can increase the risk of false-positives. Careful when you are trimming your reads: it is equally important to keep at least 20nt (by default) overlap between your forward and reverse reads to have a successful joining step. QIIME2 has a visualizer that helps you decide on a threshold based on average quality scores.
 
 This table adapted from [Wikipedia](https://en.wikipedia.org/wiki/Phred_quality_score) can help us interpret quality scores. Generally, a score >20 is acceptable, and >30 is really good.
 
@@ -183,7 +184,8 @@ qiime feature-table summarize --i-table unfiltered_table.qza --o-visualization t
 ### Taxonomy classification
 It's hard to make ASVs interesting, so let's add their taxonomic identification. Naive Bayes Classifiers provide highly accurate taxonomic classification along with low run times for microbiome studies. It is recommended to use a classifier trained on your own data, but it can take a lot of time, and there are pre-trained classifiers available on QIIME2's [resources page](https://docs.qiime2.org/2021.4/data-resources/), such as the [greengenes](https://greengenes.secondgenome.com) and [SILVA](https://www.arb-silva.de) classifiers. Greengenes is a smaller database for Archaea and Bacteria, and was last updated in 2013. SILVA is a is regurlarly updated and includes eukaryotes. If you have a lot of memory, it's better to use SILVA, but for this tutorial we will use a classifier trained on greengenes. 
 
-First, we need to download the classifier from QIIME2's database.
+First, we need to download the classifier from QIIME2's database. In this tutorial, it is already downloaded for you in the qiime_artifacts folder, but if it weren't you could download it using this command:
+
 ```
 wget https://data.qiime2.org/2022.2/common/gg-13-8-99-nb-classifier.qza
 ```
